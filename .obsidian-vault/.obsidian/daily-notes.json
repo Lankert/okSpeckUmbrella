@@ -1,0 +1,5 @@
+{
+  "folder": "00-Bandeja/Diario",
+  "format": "YYYY-MM-DD",
+  "template": "templates/Plantilla diaria.md"
+}
