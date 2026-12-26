@@ -46,8 +46,9 @@ Abrir la dirección local indicada por Next.js.
    futuras desde el día siguiente y en días incluidos en el horario del profesional. Para
    Samantha, comprobar lunes, jueves y viernes; se ofrecen por separado los intervalos de 50 minutos
    desde 3:00 p. m. hasta el inicio de las 8:00 p. m. (que termina a las 8:50 p. m.). El sábado
-   sólo muestra el turno matutino. Para Pablo, comprobar martes, miércoles y viernes, sus horas de
-   4:30 p. m. a 8:30 p. m. y la modalidad del viernes.
+   sólo muestra el turno matutino. Para Pablo, comprobar martes, miércoles y viernes, los cinco
+   intervalos de 50 minutos desde 4:30 p. m. hasta 8:40 p. m., y que las opciones del viernes
+   indiquen atención presencial o en línea.
    Seleccionar fecha y horario y confirmar que WhatsApp abre `wa.me/523122724984` para Samantha o
    `wa.me/523122725014` para Pablo, con ambos datos en el mensaje. La página debe indicar que la
    disponibilidad final se confirma por WhatsApp y no debe confirmar una reserva.

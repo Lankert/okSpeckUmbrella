@@ -112,7 +112,9 @@ solicitar una cita, sin atribuir condiciones de un profesional al otro.
 **Independent Test**: Revisar ambas tarjetas y confirmar que cada una muestra únicamente sus datos
 de atención proporcionados. Confirmar que todos los servicios son visibles de inmediato y que
 Horarios y Requisitos para agendar destacan dentro de los detalles; que Tanatología aparece primero
-para Pablo; y que el horario del viernes de Pablo permite atención presencial o en línea.
+para Pablo; que Pablo ofrece cinco intervalos de 50 minutos los martes, miércoles y viernes,
+con el último terminando a las 8:40 p. m.; y que el horario del viernes permite atención
+presencial o en línea.
 
 **Acceptance Scenarios**:
 
@@ -213,7 +215,9 @@ para Pablo; y que el horario del viernes de Pablo permite atención presencial o
   MUST NOT inventar horas exactas cuando sólo hay un turno matutino o vespertino. Para Samantha,
   MUST ofrecer sesiones de 50 minutos con inicios cada 50 minutos de 3:00 p. m. a 8:00 p. m. los
   lunes, jueves y viernes; el turno matutino del sábado permanece sin horas exactas hasta que se
-  proporcionen.
+  proporcionen. Para Pablo, MUST ofrecer sesiones de 50 minutos con inicios cada 50 minutos
+  desde las 4:30 p. m. los martes, miércoles y viernes; la última sesión MUST terminar a las
+  8:40 p. m.
 - **FR-028**: Al seleccionar una fecha y un horario, la página MUST incluir ambas selecciones en
   el mensaje de WhatsApp del profesional y MUST indicar que la disponibilidad final se confirma
   por WhatsApp, sin presentar la solicitud como una reserva confirmada.
