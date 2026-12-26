@@ -36,6 +36,35 @@ Uribe y el Psic. Pablo Acosta.
 - [Checklist de requisitos](../../specs/001-inicio-consultorio-psicologico/checklists/requirements.md)
   — revisión de calidad de la especificación.
 
+## Estado de implementación
+
+La página se implementa en el repositorio independiente `okWebPage/`; el código fuente no se
+duplica en este vault.
+
+- **Marca:** el PNG se reutiliza en el encabezado, el hero y el favicon.
+- **Navegación:** encabezado sticky, enlaces ligeros y destinos con margen para no quedar ocultos
+  al navegar.
+- **Hero:** espaciado y tipografía más compactos en pantallas grandes, con diseño adaptable.
+- **Acciones:** botones de hero y citas de 298 × 50 px en escritorio; se adaptan al espacio
+  disponible en móvil.
+- **Psic. Pablo Acosta:** servicios, horarios, duración, costo, pagos, requisitos, ubicación,
+  condiciones, enlaces y retrato aparecen únicamente en su tarjeta.
+- **Psic. Samantha Uribe:** retrato, servicios, turnos, costo, pagos, facturación, requisitos,
+  ubicación, condiciones y redes aparecen únicamente en su tarjeta.
+- **Contacto:** cada tarjeta reúne WhatsApp y los enlaces sociales confirmados; cada número está
+  asociado a su profesional.
+- **Contenido pendiente:** las especialidades de Samantha siguen pendientes de confirmación.
+
+### Archivos de implementación
+
+- [Página principal](../../okWebPage/app/page.tsx)
+- [Estilos y diseño adaptable](../../okWebPage/app/globals.css)
+- [Metadatos y favicon](../../okWebPage/app/layout.tsx)
+- [Contenido del consultorio](../../okWebPage/app/data/clinic-content.ts)
+
+**Validación más reciente:** `npm run lint` y `npm run build` completados correctamente en
+`okWebPage/`.
+
 ## Flujo de trabajo
 
 Los cambios de requisitos y diseño se realizan en los enlaces anteriores mediante el flujo de

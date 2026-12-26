@@ -7,8 +7,9 @@
 Create a Spanish-language responsive home page for the psychology consultory in the existing
 `okWebPage` application. Present the consultory, distinct profiles for Psic. Samantha Uribe and
 Psic. Pablo Acosta, placeholder specialties and biographies, and a safe WhatsApp appointment
-action that is inactive until a real destination is supplied. Retain the existing brand palette
-and avoid adding a backend or collecting patient data.
+action with a schedule-based date and time selector that is inactive until a real destination is
+supplied. Appointment requests continue in WhatsApp and are not confirmed or stored by the page.
+Retain the existing brand palette and avoid adding a backend or collecting patient data.
 
 ## Technical Context
 
@@ -33,8 +34,8 @@ the only external navigation is a user-selected WhatsApp action.
 or portraits may be fabricated; WhatsApp remains inactive until configured; preserve independent
 repository boundaries and current Tailwind brand tokens.
 
-**Scale/Scope**: One home page, two professional profiles, and appointment actions; no backend,
-booking workflow, payment, authentication, or patient data.
+**Scale/Scope**: One home page, two professional profiles, and a schedule-based appointment
+request flow; no booking confirmation backend, payment, authentication, or patient data.
 
 ## Constitution Check
 
@@ -78,8 +79,11 @@ okWebPage/
 │   ├── layout.tsx
 │   ├── page.tsx
 │   ├── globals.css
+│   ├── components/
+│   │   └── appointment-scheduler.tsx
 │   └── data/
-│       └── clinic-content.ts
+│       ├── clinic-content.ts
+│       └── mexican-holidays.ts
 └── public/
 ```
 

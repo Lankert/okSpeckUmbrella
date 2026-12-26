@@ -39,8 +39,8 @@ profiles visibly identify Psic. Samantha Uribe and Psic. Pablo Acosta.
 
 ### Implementation for User Story 1
 
-- [X] T003 [US1] Render the Spanish consultory introduction and two semantic professional profile cards from `okWebPage/app/data/clinic-content.ts` in `okWebPage/app/page.tsx`, using the shared class names `consultory-page`, `consultory-intro`, `professional-grid`, and `professional-card`.
-- [X] T004 [P] [US1] Style `consultory-page`, `consultory-intro`, `professional-grid`, and `professional-card` for mobile and desktop in `okWebPage/app/globals.css`, reusing the existing brand color tokens and maintaining readable contrast.
+- [X] T003 [US1] Render the Spanish consultory introduction and two semantic professional profile cards from `okWebPage/app/data/clinic-content.ts` in `okWebPage/app/page.tsx`, using the shared class names `consultory-page`, `consultory-intro`, `professional-grid`, and `professional-card`; point the Profesionales navigation link to the profile grid.
+- [X] T004 [P] [US1] Style `consultory-page`, `consultory-intro`, `professional-grid`, and `professional-card` for mobile and desktop in `okWebPage/app/globals.css`, reusing the existing brand color tokens, maintaining readable contrast, and offsetting the profile-grid scroll target below the sticky header.
 
 **Checkpoint**: The introductory content and both professional identities are independently
 visible and usable without appointment configuration.
@@ -68,24 +68,44 @@ specialty and biography placeholder; neither profile claims an unprovided specia
 **Goal**: Visitors can request an appointment through the appropriate professional's WhatsApp
 conversation when a real destination is configured.
 
-**Independent Test**: With no phone number, confirm that no active or malformed link is rendered.
-With an authorized test destination configured, confirm that each appointment action opens the
-correct WhatsApp conversation with a Spanish initial message.
+**Independent Test**: With no phone number, confirm that no active or malformed calendar action is
+rendered. With a configured destination, verify dates against each professional's recurring
+schedule, then confirm the selected date and scheduled time are included in the WhatsApp message.
 
 ### Implementation for User Story 3
 
-- [X] T006 [US3] Add a configurable Spanish initial message and an unconfigured destination state to `okWebPage/app/data/clinic-content.ts`; render each professional's appointment action in `okWebPage/app/page.tsx` so it becomes an external WhatsApp link only for a valid configured number, following `data-model.md` for `Profesional.acción de cita`, `Acción de cita.profesional`, `Acción de cita.destino de WhatsApp`, `Acción de cita.mensaje inicial`, and `Acción de cita.estado`.
+- [X] T006 [US3] Add a configurable Spanish initial message, recurring weekdays, an unconfigured destination state, and the yearly Mexican mandatory-rest-day calculation in `okWebPage/app/data/clinic-content.ts` and `okWebPage/app/data/mexican-holidays.ts`; render each appointment action with the accessible date selector in `okWebPage/app/components/appointment-scheduler.tsx` and `okWebPage/app/page.tsx`, continuing to WhatsApp with the selected date and schedule time slot. Configure Samantha's 50-minute weekday slots from 3:00 p. m. through the 8:00 p. m. start and retain Saturday's unspecified morning shift. Follow `data-model.md` for `Datos de atención.horarios`, `Datos de atención.duración de consulta`, `Acción de cita.destino de WhatsApp`, and `Acción de cita.mensaje inicial`.
 
-**Checkpoint**: Appointment actions are clearly associated with their professional and never
-use a fabricated or invalid number.
+**Checkpoint**: Appointment requests use only configured days and schedule entries, remain clearly
+associated with the professional, and never imply a confirmed booking or use a fabricated number.
 
 ---
 
-## Phase 6: Polish & Cross-Cutting Concerns
+## Phase 6: User Story 4 - Consultar los datos de atención de cada profesional (Priority: P2)
+
+**Goal**: Visitors can review confirmed service and appointment information for the correct
+professional without assuming it applies to the other profile.
+
+**Independent Test**: Confirm both cards display only their respective supplied details and links,
+including Samantha's services, education, schedule, and appointment-management hours.
+
+### Implementation for User Story 4
+
+- [X] T007 [US4] Add provider-specific services, schedule, pricing, billing, booking requirements, location, policies, and external links to `okWebPage/app/data/clinic-content.ts`, following `specs/001-inicio-consultorio-psicologico/data-model.md`.
+- [X] T008 [US4] Render each professional's confirmed details and links only in their own card, retaining only genuinely unprovided fields as pending in `okWebPage/app/page.tsx`.
+- [X] T009 [US4] Style the expanded profile cards and responsive provider-information grid in `okWebPage/app/globals.css`.
+- [X] T010 [US4] Update provider-specific information requirements and manual validation guidance in `specs/001-inicio-consultorio-psicologico/spec.md`, `specs/001-inicio-consultorio-psicologico/data-model.md`, and `specs/001-inicio-consultorio-psicologico/quickstart.md`.
+
+**Checkpoint**: Each professional's confirmed details are visible only in their own card; missing
+information remains independently pending.
+
+---
+
+## Phase 7: Polish & Cross-Cutting Concerns
 
 **Purpose**: Validate the complete page against the spec and the project standards.
 
-- [X] T007 Review Spanish copy, metadata, placeholders, keyboard focus, responsive layout, and color contrast in `okWebPage/app/layout.tsx`, `okWebPage/app/page.tsx`, and `okWebPage/app/globals.css`; run `npm run lint` and `npm run build` from `okWebPage/` using the existing scripts in `okWebPage/package.json`.
+- [X] T011 Review Spanish copy, metadata, provider-specific content, keyboard focus, responsive layout, and color contrast in `okWebPage/app/layout.tsx`, `okWebPage/app/page.tsx`, `okWebPage/app/data/clinic-content.ts`, and `okWebPage/app/globals.css`; run `npm run lint` and `npm run build` from `okWebPage/` using the existing scripts in `okWebPage/package.json`.
 
 ---
 
@@ -100,20 +120,24 @@ use a fabricated or invalid number.
 - **User Story 2 (Phase 4)**: Depends on User Story 1's profile presentation so placeholders can
   be shown in the established profile regions.
 - **User Story 3 (Phase 5)**: Depends on User Story 2's profile data and presentation.
-- **Polish (Phase 6)**: Depends on all three user stories.
+- **User Story 4 (Phase 6)**: Depends on User Story 2's profile data and User Story 3's
+  appointment-action structure.
+- **Polish (Phase 7)**: Depends on all four user stories.
 
 ### User Story Dependencies
 
 - **User Story 1 (P1)**: Depends only on the foundational phase.
 - **User Story 2 (P1)**: Depends on User Story 1's profile structure.
 - **User Story 3 (P1)**: Depends on User Story 2's professional profile data.
+- **User Story 4 (P2)**: Depends on the established profile cards and provider-specific
+  appointment-action structure; Pablo's information must not be shared with Samantha.
 
 ### Dependency Graph
 
 ```text
 T001 ─┐
-      ├─> Foundation ─┬─> T003 ─┬─> T005 ─> T006 ─> T007
-T002 ─┘               └─> T004 ─┘
+      ├─> Foundation ─┬─> T003 ─┐
+T002 ─┘               └─> T004 ─┴─> T005 ─> T006 ─> T007 ─> T008 ─> T009 ─> T010 ─> T011
 ```
 
 T004 is a User Story 1 styling task and may be implemented in parallel with T003.
@@ -126,6 +150,8 @@ T004 is a User Story 1 styling task and may be implemented in parallel with T003
   class names are specified in both tasks so they can be developed in parallel.
 - **User Stories 2 and 3**: Each has one integrated task across the content and page files; do
   not split these tasks concurrently because they update the same files.
+- **User Story 4**: T007-T010 are sequential because the data, page, styling, and documentation
+  form one provider-specific information increment.
 
 ## Parallel Examples
 
@@ -143,6 +169,15 @@ Task: T003 Render the consultory introduction and profile cards in okWebPage/app
 Task: T004 Style the agreed page and profile classes in okWebPage/app/globals.css
 ```
 
+### User Story 4
+
+```text
+Task: T007 Add provider-specific appointment details in okWebPage/app/data/clinic-content.ts
+Task: T008 Render those details only in Pablo's card in okWebPage/app/page.tsx
+Task: T009 Style the responsive provider details in okWebPage/app/globals.css
+Task: T010 Update the feature specification, data model, and quickstart checks
+```
+
 ## Implementation Strategy
 
 ### MVP First (User Story 1)
@@ -158,11 +193,12 @@ Task: T004 Style the agreed page and profile classes in okWebPage/app/globals.cs
 1. Complete the foundational tasks, then deliver User Story 1.
 2. Add User Story 2 and verify the profile-specific placeholders.
 3. Add User Story 3 and verify both the pending and configured WhatsApp states.
-4. Complete T007 and confirm the production build and lint checks pass.
+4. Add User Story 4 and confirm Pablo's details remain exclusive to his card.
+5. Complete T011 and confirm the production build and lint checks pass.
 
 ## Format Validation
 
-Every implementation task uses the required unchecked checkbox, sequential task ID, optional
-parallel marker, required user-story label in story phases, and an explicit file path. No test
+Every task uses a checkbox with completion state, sequential task ID, optional parallel marker,
+required user-story label in story phases, and an explicit file path. No test
 task was added because tests were not requested and the design specifies existing lint/build
 checks plus manual independent tests.

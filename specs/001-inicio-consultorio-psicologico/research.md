@@ -14,12 +14,13 @@ and the WhatsApp number as placeholders.
 
 ## Placeholder and WhatsApp behavior
 
-- **Decision**: Keep specialties, descriptions, portraits, destination number, and initial message
-  in an obvious replaceable configuration/content area. Do not construct an active WhatsApp link
-  until a real number is supplied.
-- **Rationale**: A fabricated specialty or number could mislead visitors or direct them to an
-  unrelated recipient. An inactive pending state preserves the layout without suggesting that
-  scheduling is available before configuration.
+- **Decision**: Keep specialties, descriptions, portraits, schedule, destination number, and
+  initial message in replaceable static content. Generate calendar dates from explicit recurring
+  weekdays and show only configured hour ranges or shift labels. Do not activate scheduling until
+  a real WhatsApp number is supplied.
+- **Rationale**: A fabricated specialty, number, or exact time could mislead visitors. A selected
+  date and schedule entry are sent to WhatsApp as a request; the page does not claim the appointment
+  is confirmed or persist visitor data.
 - **Alternatives considered**: A sample phone number or a generic `wa.me` destination was rejected
   because it cannot provide a valid, trustworthy appointment conversation.
 
@@ -51,3 +52,18 @@ and the WhatsApp number as placeholders.
   runner is configured.
 - **Alternatives considered**: Adding a new test framework is deferred because it is not needed to
   execute this bounded page change and would add dependency and configuration scope.
+
+## Mexican mandatory rest days
+
+- **Decision**: Exclude Mexico's national mandatory rest dates under Article 74 of the Federal
+  Labor Law from scheduled appointment dates. Calculate fixed dates, movable Monday observances,
+  and the October 1 presidential-transition date every six years from 2024 locally, without a
+  calendar API. Use the current professional schedules, which do not include Sundays, for the
+  election-day exception.
+- **Rationale**: This avoids offering appointments on statutory rest days while keeping the page
+  static, predictable, and independent of third-party calendar services.
+- **Source**: [Federal Labor Law, current text](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf);
+  the [Deputies' legislative history](https://www.diputados.gob.mx/LeyesBiblio/ref/lft.htm)
+  records the 2024 amendment establishing October 1 every six years.
+- **Alternatives considered**: Religious, school, and local holidays were excluded because the
+  user selected national statutory rest days rather than all cultural observances.

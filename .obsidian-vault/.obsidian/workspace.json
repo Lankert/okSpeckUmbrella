@@ -60,7 +60,7 @@
                   "repelStrength": 10,
                   "linkStrength": 1,
                   "linkDistance": 250,
-                  "scale": 1,
+                  "scale": 0.9999999999999992,
                   "close": false
                 }
               },
@@ -238,7 +238,7 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "dbfdd0c841ac7b1a",
+  "active": "e7d45c2466a7a82c",
   "lastOpenFiles": [
     "README.md",
     "10-Proyectos/Inicio del consultorio psicológico.md",
