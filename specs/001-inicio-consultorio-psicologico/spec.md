@@ -83,8 +83,9 @@ incluye ambas selecciones en español.
    **Then** se abre un calendario que habilita fechas futuras desde el día siguiente y sólo los
    días correspondientes a esos horarios.
 2. **Given** un visitante selecciona una fecha disponible, **When** consulta sus opciones,
-   **Then** ve únicamente los turnos e intervalos configurados, con cada intervalo seleccionable
-   por separado y sin horas inventadas para turnos que sólo indiquen mañana o tarde.
+   **Then** ve únicamente los turnos e intervalos configurados; las opciones de cita se muestran
+   como rangos de una hora consecutivos, con inicios espaciados cada 60 minutos. No inventa horas
+   para turnos que sólo indiquen mañana o tarde.
 3. **Given** el visitante selecciona una fecha y un horario, **When** continúa por WhatsApp,
    **Then** se abre la conversación del profesional con la fecha y el horario incluidos en el
    mensaje en español y se indica que la disponibilidad final debe confirmarse.
@@ -112,9 +113,8 @@ solicitar una cita, sin atribuir condiciones de un profesional al otro.
 **Independent Test**: Revisar ambas tarjetas y confirmar que cada una muestra únicamente sus datos
 de atención proporcionados. Confirmar que todos los servicios son visibles de inmediato y que
 Horarios y Requisitos para agendar destacan dentro de los detalles; que Tanatología aparece primero
-para Pablo; que Pablo ofrece cinco intervalos de 50 minutos los martes, miércoles y viernes,
-con el último terminando a las 8:40 p. m.; y que el horario del viernes permite atención
-presencial o en línea.
+para Pablo; que ambos profesionales ofrecen sesiones de 50 minutos con inicios cada 60 minutos;
+y que el horario del viernes de Pablo permite atención presencial o en línea.
 
 **Acceptance Scenarios**:
 
@@ -138,9 +138,11 @@ presencial o en línea.
 7. **Given** se proporcionaron datos de atención para Samantha, **When** la persona revisa su
    tarjeta, **Then** encuentra sus servicios, turnos, costo, pagos y facturación, requisitos,
    ubicación, condiciones y redes correspondientes; atiende lunes, jueves y viernes con sesiones
-   de 50 minutos que inician cada 50 minutos desde las 3:00 p. m. hasta las 8:00 p. m. (la última
+   de 50 minutos que inician cada 60 minutos desde las 3:00 p. m. hasta las 8:00 p. m. (la última
    termina a las 8:50 p. m.), y sábados por la mañana sin horas exactas publicadas; no atiende
    martes ni miércoles.
+8. **Given** Pablo ofrece servicio de facturación, **When** la persona consulta sus datos de pago,
+   **Then** también encuentra que el servicio de facturación está disponible.
 
 ---
 
@@ -213,11 +215,11 @@ presencial o en línea.
 - **FR-027**: Para una fecha seleccionada, el calendario MUST mostrar solamente los horarios o
   turnos configurados para ese día y ofrecer cada intervalo de cita configurado por separado;
   MUST NOT inventar horas exactas cuando sólo hay un turno matutino o vespertino. Para Samantha,
-  MUST ofrecer sesiones de 50 minutos con inicios cada 50 minutos de 3:00 p. m. a 8:00 p. m. los
-  lunes, jueves y viernes; el turno matutino del sábado permanece sin horas exactas hasta que se
-  proporcionen. Para Pablo, MUST ofrecer sesiones de 50 minutos con inicios cada 50 minutos
-  desde las 4:30 p. m. los martes, miércoles y viernes; la última sesión MUST terminar a las
-  8:40 p. m.
+  MUST mostrar cada opción como un rango de una hora. Samantha tendrá rangos consecutivos desde
+  3:00 p. m. a 4:00 p. m. hasta 8:00 p. m. a 9:00 p. m. los lunes, jueves y viernes; el turno
+  matutino del sábado permanece sin horas exactas hasta que se proporcionen. Pablo tendrá rangos
+  consecutivos desde 4:30 p. m. a 5:30 p. m. hasta 7:30 p. m. a 8:30 p. m. los martes, miércoles
+  y viernes. La duración de cada sesión se informa por separado como 50 minutos.
 - **FR-028**: Al seleccionar una fecha y un horario, la página MUST incluir ambas selecciones en
   el mensaje de WhatsApp del profesional y MUST indicar que la disponibilidad final se confirma
   por WhatsApp, sin presentar la solicitud como una reserva confirmada.

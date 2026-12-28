@@ -28,13 +28,13 @@ Abrir la dirección local indicada por Next.js.
    retrato aparece en su perfil.
 4. Confirmar que el horario del viernes de Pablo se indica como presencial o en línea, no
    exclusivamente en línea.
-5. Confirmar que la tarjeta de Pablo muestra duración, costo, métodos de pago, ubicación,
-   condiciones y enlaces externos.
+5. Confirmar que la tarjeta de Pablo muestra duración, costo, métodos de pago y servicio de
+   facturación, ubicación, condiciones y enlaces externos.
 6. Confirmar que la tarjeta de Psic. Samantha Uribe muestra su retrato, servicios, turnos, costo,
-   pagos, facturación, requisito para menores, mapa, políticas y redes; no aparece la sección de
-   formación cursada.
+   pagos, facturación, requisito para menores, la dirección Emilio Rabasa 72, Lomas Verdes, 28017,
+   Colima, Centro, su mapa, políticas y redes; no aparece la sección de formación cursada.
 7. Confirmar que la información de ambos profesionales no se mezcla, que Samantha atiende lunes,
-   jueves y viernes con citas de 50 minutos que inician cada 50 minutos de 3:00 p. m. a 8:00 p. m.
+   jueves y viernes con citas de 50 minutos que inician cada 60 minutos de 3:00 p. m. a 8:00 p. m.
    (la última termina a las 8:50 p. m.), y sábados por la mañana sin horas exactas publicadas; no
    atiende martes ni miércoles.
 8. Confirmar que cada tarjeta conserva el WhatsApp y su Facebook personal: Samantha
@@ -44,10 +44,11 @@ Abrir la dirección local indicada por Next.js.
    (`instagram.com/ok_servicios.psicologicos`) aparecen una sola vez y cada uno muestra su ícono.
 9. En ambas tarjetas, seleccionar Agendar y confirmar que el calendario sólo habilita fechas
    futuras desde el día siguiente y en días incluidos en el horario del profesional. Para
-   Samantha, comprobar lunes, jueves y viernes; se ofrecen por separado los intervalos de 50 minutos
-   desde 3:00 p. m. hasta el inicio de las 8:00 p. m. (que termina a las 8:50 p. m.). El sábado
-   sólo muestra el turno matutino. Para Pablo, comprobar martes, miércoles y viernes, los cinco
-   intervalos de 50 minutos desde 4:30 p. m. hasta 8:40 p. m., y que las opciones del viernes
+   Samantha, comprobar lunes, jueves y viernes; el modal muestra seis rangos de una hora desde
+   3:00–4:00 p. m. hasta 8:00–9:00 p. m. El sábado sólo muestra el turno matutino. Para Pablo,
+   comprobar martes, miércoles y viernes; el modal muestra cuatro rangos de una hora desde
+   4:30–5:30 p. m. hasta 7:30–8:30 p. m. La duración de 50 minutos aparece por separado en los
+   detalles. Las opciones del viernes conservan atención presencial o en línea.
    indiquen atención presencial o en línea.
    Seleccionar fecha y horario y confirmar que WhatsApp abre `wa.me/523122724984` para Samantha o
    `wa.me/523122725014` para Pablo, con ambos datos en el mensaje. La página debe indicar que la
